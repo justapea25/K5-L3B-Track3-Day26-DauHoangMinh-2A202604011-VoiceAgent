@@ -1,5 +1,5 @@
 [
-  {"question": "muốn làm căn cước thì đến chỗ nào", "expect": "Muốn làm thẻ căn cước thì đến chỗ nào, ở đâu?"},
+  {"question": "muốn làm căn cước thì đến chỗ nào", "expect": "Địa điểm làm căn cước: muốn làm thẻ thì đến chỗ nào, ở đâu?"},
   {"question": "thứ bảy công an có tiếp nhận hồ sơ không", "expect": "Công an làm căn cước vào giờ nào, thứ Bảy có làm việc không?"},
   {"question": "lan dau di lam can cuoc phai cam theo giay to gi", "expect": "Đi làm căn cước lần đầu cần mang giấy tờ gì?"},
   {"question": "lên công an làm thẻ thì trải qua những bước nào", "expect": "Các bước làm thẻ căn cước tại công an diễn ra thế nào?"},

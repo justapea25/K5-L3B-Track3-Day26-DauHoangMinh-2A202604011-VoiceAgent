@@ -30,6 +30,9 @@ _STOPWORD_TEXT = (
 )
 STOPWORDS = frozenset(_STOPWORD_TEXT.split(" "))
 
+# Cách gọi khác của cùng một thứ trong câu hỏi (đã bỏ dấu) -> cách gọi trong tài liệu.
+QUERY_ALIASES = (("can cuoc cong dan", "can cuoc"), ("cccd", "can cuoc"))
+
 QUESTION_WEIGHT = 1.0
 ANSWER_WEIGHT = 0.6
 
@@ -70,6 +73,14 @@ def ngrams(text: str) -> set[str]:
     grams = set(tokens)
     grams.update(f"{a} {b}" for a, b in zip(tokens, tokens[1:], strict=False))
     return grams
+
+
+def canonical_query(query: str) -> str:
+    """Chuẩn hoá câu hỏi và đổi tên gọi khác về tên dùng trong tài liệu."""
+    text = f" {normalize(query)} "
+    for alias, name in QUERY_ALIASES:
+        text = text.replace(f" {alias} ", f" {name} ")
+    return text.strip()
 
 
 def parse_markdown(text: str) -> list[Entry]:
@@ -130,7 +141,7 @@ class KnowledgeBase:
         (khớp ở heading tính nặng hơn khớp ở câu trả lời), chia cho tổng trọng số của
         mọi n-gram trong câu hỏi. Hoà điểm thì ưu tiên mục có heading cụ thể hơn.
         """
-        query_grams = ngrams(query)
+        query_grams = ngrams(canonical_query(query))
         if not query_grams:
             return []
         weights = {g: self._idf.get(g, self._max_idf) for g in query_grams}

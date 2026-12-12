@@ -3,7 +3,13 @@ from __future__ import annotations
 import pytest
 
 from voice_agent.config import load_config
-from voice_agent.knowledge import KnowledgeBase, KnowledgeBaseError, normalize, parse_markdown
+from voice_agent.knowledge import (
+    KnowledgeBase,
+    KnowledgeBaseError,
+    canonical_query,
+    normalize,
+    parse_markdown,
+)
 from voice_agent.tools import search_knowledge
 
 from .conftest import ROOT
@@ -59,3 +65,19 @@ def test_project_knowledge_base_is_valid():
     assert len(kb) >= 5
     questions = [e.question for e in kb.entries]
     assert len(questions) == len(set(questions)), "Có câu hỏi bị trùng heading"
+
+
+@pytest.mark.parametrize(
+    "query",
+    ["địa điểm làm căn cước công dân", "làm căn cước công dân ở đâu", "làm CCCD ở đâu"],
+)
+def test_where_to_apply_found_whatever_the_card_is_called(query):
+    """Hồi quy: LLM viết lại câu hỏi thành "căn cước công dân" làm tìm nhầm mục."""
+    kb = KnowledgeBase.from_file(ROOT / "knowledge" / "faq.md")
+    top = [h.entry.question for h in kb.search(query, top_k=3, min_score=0.2)]
+    assert any(q.startswith("Địa điểm làm căn cước") for q in top), top
+
+
+def test_alias_only_replaces_whole_words():
+    assert canonical_query("Đổi CCCD") == "doi can cuoc"
+    assert canonical_query("xcccdx") == "xcccdx"
