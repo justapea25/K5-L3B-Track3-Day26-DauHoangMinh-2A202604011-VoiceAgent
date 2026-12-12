@@ -109,7 +109,8 @@ gửi cho STT, và các đoạn chỉ có một hai tiếng ("Con tôi", "ờ") 
 Giả thuyết ban đầu đúng với #2 ở câu 2 nhưng sai ở câu 3 (LLM viết lại câu hỏi nên vẫn tìm đúng), và sai với
 #3: `gpt-4.1` không chậm hơn.
 
-Các số trên đo trước khi thêm bước ép tra cứu ở mục 3. Sau khi thêm, 10 câu kiểm tra lại có trung bình 6.90s.
+Các số trên đo trước khi thêm bước ép tra cứu ở mục 3. Sau khi thêm, 10 câu kiểm tra lại bằng giọng máy có trung bình 6.90s, và
+41 lượt giọng người có trung bình 5.73s.
 
 **Kết luận:** chốt #5 (`VAD_STOP_SECS=1.0`, `gpt-4.1-mini`, `KB_TOP_K=3`). Đánh đổi khoảng 0.4s so với #4 để
 không hỏng câu hỏi khi người dùng ngập ngừng, điều hay gặp khi hỏi thủ tục. Latency gần 6 giây vẫn chậm
@@ -120,13 +121,13 @@ streaming). Hướng giảm tiếp theo là STT streaming như Deepgram, chưa t
 
 | Tình huống | Hành vi mong muốn | Đã kiểm tra? |
 | --- | --- | --- |
-| Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | Retrieval offline: 4/5 câu trả `found=false`. Bằng giọng máy: 5/5 câu bị từ chối đúng |
-| STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | Giọng máy: "Cái đó bao nhiêu?" ban đầu bị đoán bừa, sau khi sửa prompt thì bot hỏi lại |
-| Người dùng ngắt lời | Bot dừng nói, nghe câu mới; transcript ghi `interrupted=true` | Giọng máy: chen ngang sau 2 giây, bot dừng và trả lời đúng câu mới |
+| Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | Retrieval offline: 4/5 câu trả `found=false`. Giọng máy và giọng người: đều từ chối đúng 5/5 câu |
+| STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | Giọng máy: "Cái đó bao nhiêu?" ban đầu bị đoán bừa, sau khi sửa prompt thì bot hỏi lại. Giọng người: đúng |
+| Người dùng ngắt lời | Bot dừng nói, nghe câu mới; transcript ghi `interrupted=true` | Giọng máy: chen ngang sau 2 giây, bot dừng và trả lời đúng câu mới. Giọng người: đúng cả hai lần |
 | Provider lỗi 401 | Lỗi được báo về client, phiên không sập nhưng bot im lặng | Đã thử ngày 12/12/2026 với key giả: STT và TTS báo 401, TTS tự kết nối lại, client nhận được thông báo lỗi |
 | Provider lỗi 429 (hết hạn mức) | Lỗi được báo về client, phiên không sập nhưng bot im lặng | Gặp thật ngày 12/12/2026: cả STT, LLM và TTS báo 429. `voice-agent check --online` vẫn báo key hợp lệ, vì liệt kê model không tính vào hạn mức |
 | Provider timeout | Như trên | Chưa tái hiện |
-| Người dùng im lặng lâu | Bot chờ, không tự nói | Giọng máy: im lặng 30 giây, bot không tự nói |
+| Người dùng im lặng lâu | Bot chờ, không tự nói | Giọng máy: im lặng 30 giây, bot không tự nói. Giọng người: đúng |
 
 ## 6. Reproducibility
 
