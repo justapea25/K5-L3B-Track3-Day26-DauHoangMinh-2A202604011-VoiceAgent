@@ -10,7 +10,7 @@ Tài liệu cho agent "Trợ lý Căn cước". Nội dung tra cứu ngày 12/12
 Số và ngày được viết theo cách đọc thành tiếng. Lệ phí có thời hạn: cần xem lại sau 31/12/2026 và 28/2/2027.
 
 ## Địa điểm làm căn cước: muốn làm thẻ thì đến chỗ nào, ở đâu?
-Bạn đến Công an cấp xã, tức là Công an xã, phường hoặc đặc khu. Nơi đã triển khai thì có thể làm ở bất kỳ xã, phường nào trong cả nước, không phụ thuộc nơi cư trú.
+Bạn đến trực tiếp Công an cấp xã, tức là Công an xã, phường hoặc đặc khu, không bắt buộc đặt lịch online trước. Nơi đã triển khai thì có thể làm ở bất kỳ xã, phường nào trong cả nước, không phụ thuộc nơi cư trú.
 
 ## Công an làm căn cước vào giờ nào, thứ Bảy có làm việc không?
 Hồ sơ được tiếp nhận trong giờ hành chính, từ thứ Hai đến thứ Sáu, trừ ngày nghỉ lễ, Tết. Theo quy định chung thì thứ Bảy và Chủ nhật không tiếp nhận.
