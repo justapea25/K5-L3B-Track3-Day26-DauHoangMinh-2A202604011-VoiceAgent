@@ -7,6 +7,8 @@ giọng máy rõ, không có tiếng ồn nên lỗi STT sẽ ít hơn thực t�
     python scripts/synthetic_voice.py cau_hoi.txt     # cửa sổ 2, mỗi dòng một câu
 
 Trong câu hỏi có thể chèn lệnh của `say`, vd "Con tôi [[slnc 700]] 3 tuổi" để ngập ngừng 0.7 giây.
+Dòng bắt đầu bằng ">" được nói chen vào khi bot đang trả lời câu trước.
+"#wait 30" là im lặng 30 giây.
 """
 
 from __future__ import annotations
@@ -97,7 +99,9 @@ class BotState:
 
 async def ask_all(args: argparse.Namespace) -> None:
     questions = [q.strip() for q in args.questions.read_text("utf-8").splitlines() if q.strip()]
-    audio = [synthesize(q, args.voice) for q in questions]
+    audio = [
+        b"" if q.startswith("#wait") else synthesize(q.lstrip("> "), args.voice) for q in questions
+    ]
     mic, bot, pc = Microphone(), BotState(), RTCPeerConnection()
     speaker = MediaBlackhole()
     channel = pc.createDataChannel("chat", ordered=True)
@@ -122,9 +126,19 @@ async def ask_all(args: argparse.Namespace) -> None:
 
     if not await bot.wait_reply(0, 30, 1.0):
         print("Không nghe thấy câu chào")
-    for question, pcm in zip(questions, audio, strict=True):
+    for i, (question, pcm) in enumerate(zip(questions, audio, strict=True)):
         since = bot.starts
+        if question.startswith("#wait"):
+            await asyncio.sleep(float(question.split()[1]))
+            print(f"  im lặng: bot tự nói {bot.starts - since} lần", flush=True)
+            continue
         await asyncio.sleep(mic.say(pcm))
+        if i + 1 < len(questions) and questions[i + 1].startswith(">"):
+            while bot.starts == since:
+                await asyncio.sleep(0.05)
+            await asyncio.sleep(args.barge_in_after)
+            print(f"  … {question} (sẽ chen ngang)", flush=True)
+            continue
         replied = await bot.wait_reply(since, args.timeout, args.quiet)
         print(f"  {'✓' if replied else '✗ không trả lời'} {question}", flush=True)
     await pc.close()
@@ -137,4 +151,5 @@ if __name__ == "__main__":
     parser.add_argument("--voice", default="Linh")
     parser.add_argument("--timeout", type=float, default=45)
     parser.add_argument("--quiet", type=float, default=2.5, help="bot im bao lâu thì hỏi tiếp")
+    parser.add_argument("--barge-in-after", type=float, default=2.0, help="giây bot đã nói")
     asyncio.run(ask_all(parser.parse_args()))

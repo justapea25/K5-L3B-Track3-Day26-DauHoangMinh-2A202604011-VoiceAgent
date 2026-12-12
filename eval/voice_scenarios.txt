@@ -1,0 +1,4 @@
+Cái đó bao nhiêu?
+Lên công an làm thẻ thì trải qua những bước nào?
+> Khoan, đổi thẻ tốn bao nhiêu tiền?
+#wait 30

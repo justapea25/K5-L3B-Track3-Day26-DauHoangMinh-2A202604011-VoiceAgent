@@ -23,6 +23,9 @@ logs/*
 *.wav
 *.mp3
 
+# Personal scratch notes
+playground/
+
 # Editors and operating systems
 .idea/
 .vscode/
