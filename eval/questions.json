@@ -21,7 +21,7 @@
   {"question": "bà ngoại em già yếu không đi lại được thì làm kiểu gì", "expect": "Người già yếu, không đi lại được thì có làm căn cước tại nhà không?"},
   {"question": "có người gọi điện bảo chuyển tiền để làm thẻ căn cước", "expect": "Có người lạ gọi điện hướng dẫn làm căn cước thì có phải lừa đảo không?"},
   {"question": "làm căn cước lần đầu có tốn tiền không", "expect": "Làm căn cước lần đầu có mất tiền không?"},
-  {"question": "làm sao để được cấp lại thẻ 0 đồng", "expect": "Làm sao để đổi hoặc cấp lại thẻ 0 đồng trên VNeID?"},
+  {"question": "làm sao để được cấp lại thẻ 0 đồng", "expect": "Điều kiện để đổi hoặc cấp lại thẻ 0 đồng, được miễn lệ phí trên VNeID là gì?"},
   {"question": "cần tích hợp mấy loại giấy tờ nào vào vneid để được miễn phí", "expect": "5 loại giấy tờ cơ bản cần tích hợp trên VNeID để được miễn lệ phí là gì?"},
   {"question": "có giấy tờ trên vneid rồi mà họ vẫn đòi bản giấy", "expect": "Đã có giấy tờ trên VNeID thì cơ quan có được đòi bản giấy không?"},
   {"question": "giá vàng hôm nay bao nhiêu", "expect": null},

@@ -31,7 +31,12 @@ _STOPWORD_TEXT = (
 STOPWORDS = frozenset(_STOPWORD_TEXT.split(" "))
 
 # Cách gọi khác của cùng một thứ trong câu hỏi (đã bỏ dấu) -> cách gọi trong tài liệu.
-QUERY_ALIASES = (("can cuoc cong dan", "can cuoc"), ("cccd", "can cuoc"))
+# "khong dong": STT viết "0 đồng" thành chữ, mà "khong" là stopword nên sẽ bị mất nghĩa.
+QUERY_ALIASES = (
+    ("can cuoc cong dan", "can cuoc"),
+    ("cccd", "can cuoc"),
+    ("khong dong", "0 dong"),
+)
 
 QUESTION_WEIGHT = 1.0
 ANSWER_WEIGHT = 0.6

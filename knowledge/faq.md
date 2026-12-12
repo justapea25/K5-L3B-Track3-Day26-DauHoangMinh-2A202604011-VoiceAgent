@@ -22,7 +22,7 @@ Nếu thông tin của bạn đã có trong Cơ sở dữ liệu quốc gia về
 Cán bộ đối chiếu thông tin của bạn, sau đó lấy vân tay, chụp ảnh khuôn mặt và chụp mống mắt. Bạn kiểm tra rồi ký phiếu thông tin, nộp lệ phí nếu có, và nhận giấy hẹn trả kết quả.
 
 ## Nộp hồ sơ xong bao lâu, mấy ngày thì có thẻ căn cước?
-Thời hạn giải quyết là không quá 7 ngày làm việc. Riêng cấp lại thẻ bị mất hoặc bị hỏng, nếu nộp trực tuyến toàn trình thì không quá 5 ngày làm việc, tính từ khi nhận đủ hồ sơ và bạn đã nộp phí.
+Thời hạn giải quyết là không quá 7 ngày làm việc. Chỉ khi cấp lại thẻ mất hoặc hỏng và nộp trực tuyến toàn trình thì mới là không quá 5 ngày làm việc, tính từ khi nhận đủ hồ sơ và bạn đã nộp phí.
 
 ## Nhận thẻ căn cước tại nhà qua bưu điện được không?
 Được. Bạn có thể nhận thẻ trực tiếp tại Công an cấp xã nơi nộp hồ sơ, hoặc yêu cầu trả qua dịch vụ bưu chính đến địa chỉ của bạn. Phí chuyển phát do bạn trả, không nằm trong lệ phí làm thẻ.
@@ -31,7 +31,7 @@ Thời hạn giải quyết là không quá 7 ngày làm việc. Riêng cấp l�
 Công dân đã có thẻ phải đổi thẻ khi đủ 14 tuổi, 25 tuổi, 40 tuổi và 60 tuổi.
 
 ## Vừa làm thẻ trong vòng 2 năm trước tuổi phải đổi thì có cần đổi nữa không?
-Không cần. Thẻ được cấp, đổi hoặc cấp lại trong thời hạn 2 năm trước tuổi phải đổi thì có giá trị sử dụng đến mốc tuổi đổi thẻ tiếp theo.
+Không cần. Thẻ được cấp, đổi hoặc cấp lại trong thời hạn 2 năm trước tuổi phải đổi thì có giá trị sử dụng đến mốc tuổi đổi thẻ tiếp theo. Ví dụ làm thẻ lúc 24 tuổi thì không phải đổi khi đủ 25 tuổi, mà dùng đến khi đủ 40 tuổi.
 
 ## Trường hợp nào được đổi thẻ căn cước ngoài mốc tuổi?
 Bạn được đổi thẻ khi thay đổi họ tên hoặc ngày sinh, thay đổi nhân dạng, xác định lại giới tính, thông tin in trên thẻ bị sai, hoặc xác lập lại số định danh. Bạn cũng có thể đổi thẻ khi có yêu cầu.
@@ -60,7 +60,7 @@ Không. Cấp thẻ căn cước lần đầu được miễn phí.
 ## Ai được miễn lệ phí đổi và cấp lại thẻ căn cước?
 Diện được miễn gồm trẻ em, người cao tuổi, người khuyết tật, người có công và thân nhân, công dân thuộc hộ nghèo. Người dân tộc thiểu số ở xã đặc biệt khó khăn và người thường trú tại xã biên giới hoặc đặc khu cũng được miễn.
 
-## Làm sao để đổi hoặc cấp lại thẻ 0 đồng trên VNeID?
+## Điều kiện để đổi hoặc cấp lại thẻ 0 đồng, được miễn lệ phí trên VNeID là gì?
 Đến hết ngày 28 tháng 2 năm 2027, bạn được miễn lệ phí nếu có tài khoản định danh mức độ 2, đã tích hợp đủ 5 loại giấy tờ cơ bản trên VNeID, và nộp hồ sơ qua dịch vụ công trực tuyến.
 
 ## 5 loại giấy tờ cơ bản cần tích hợp trên VNeID để được miễn lệ phí là gì?

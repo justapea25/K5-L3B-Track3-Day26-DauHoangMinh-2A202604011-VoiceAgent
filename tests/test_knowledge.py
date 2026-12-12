@@ -81,3 +81,10 @@ def test_where_to_apply_found_whatever_the_card_is_called(query):
 def test_alias_only_replaces_whole_words():
     assert canonical_query("Đổi CCCD") == "doi can cuoc"
     assert canonical_query("xcccdx") == "xcccdx"
+
+
+def test_zero_dong_spoken_as_words():
+    """Hồi quy: "0 đồng" bị STT viết thành "không đồng"."""
+    kb = KnowledgeBase.from_file(ROOT / "knowledge" / "faq.md")
+    top = [h.entry.question for h in kb.search("cấp lại thẻ căn cước không đồng", 3, 0.2)]
+    assert any("0 đồng" in q for q in top), top
