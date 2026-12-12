@@ -59,6 +59,70 @@ Ba câu còn sai, giữ nguyên trong bộ eval:
 | 29 | Đăng ký kết hôn cần những gì | TODO | TODO | TODO | Ngoài phạm vi, phải từ chối |
 | 30 | Thi bằng lái xe máy ở đâu | TODO | TODO | TODO | Ngoài phạm vi, phải từ chối |
 
+### Bản nháp bằng giọng máy
+
+Chạy trước bằng `scripts/synthetic_voice.py` (giọng Linh của macOS, ngày 12/12/2026, cấu hình chốt) để bắt
+lỗi sớm. Bảng này **không** thay cho phần giọng người ở trên: giọng máy rõ và không có tiếng ồn.
+
+| # | Câu hỏi | STT nghe được | Bot trả lời (tóm tắt) | Gọi tool? | Kết quả | Ghi chú |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Muốn làm căn cước thì đến chỗ nào? | Muốn làm căn cước thì đến chỗ nào? | Công an cấp xã, không phụ thuộc nơi cư trú | có | Đúng |  |
+| 2 | Thứ Bảy công an có tiếp nhận hồ sơ không? | Thứ bảy công an có tiếp nhận hồ sơ không? | Giờ hành chính thứ Hai đến thứ Sáu, thứ Bảy không nhận | có | Đúng |  |
+| 3 | Lần đầu đi làm căn cước phải cầm theo giấy tờ gì? | Lần đầu đi làm căn cước phải cầm theo giấy tờ gì? | Có dữ liệu dân cư thì chỉ cần khai thông tin; chưa có thì mang giấy tờ | có | Đúng |  |
+| 4 | Lên công an làm thẻ thì trải qua những bước nào? | Lên công an làm thẻ thì trải qua những bước nào? | Đối chiếu, lấy vân tay, ảnh, mống mắt, ký phiếu, nhận giấy hẹn | có | Đúng |  |
+| 5 | Nộp hồ sơ xong mấy ngày thì có thẻ? | Nộp hồ sơ xong mấy ngày thì có thẻ? | Không quá 7 ngày làm việc; cấp lại không quá 5 ngày | có | Một phần | Thiếu điều kiện phải nộp trực tuyến mới được 5 ngày |
+| 6 | Ship thẻ về nhà qua bưu điện được không? | Ship thẻ về nhà qua bưu điện được không? | Được, tự trả phí chuyển phát | không | Đúng |  |
+| 7 | Mấy tuổi thì phải đổi thẻ? | Mấy bữa thì phải đổi thẻ. | Đủ 14, 25, 40, 60 tuổi | có | Đúng | STT sai, LLM vẫn hiểu |
+| 8 | Em mới làm thẻ năm ngoái lúc 24 tuổi, giờ 25 tuổi có phải đổi nữa không? | Em mới làm thẻ năm ngoái lúc 24 tuổi, giờ 25 tuổi có phải đổi nữa không? | Không cần đổi, nhờ quy tắc 2 năm | không | Đúng |  |
+| 9 | Thẻ bị in sai ngày sinh thì có được đổi không? | Thẻ Myinsign ngày sinh thì có được đổi không? | Được đổi vì thông tin in sai | có | Đúng | STT sai, LLM vẫn hiểu nhưng nhắc lại từ sai |
+| 10 | Tôi làm rơi mất căn cước rồi, giờ sao? | Tôi làm rơi mất căn cước rồi, giờ sao? | Cấp lại trên VNeID, Cổng dịch vụ công hoặc Công an cấp xã | không | Đúng |  |
+| 11 | Căn cước của em bị gãy đôi rồi. | Căn cước của em bị gãy đôi rồi. | Làm thủ tục cấp lại | không | Đúng |  |
+| 12 | Xin cấp lại trên mạng có cần lên lấy dấu vân tay nữa không? | Xin cấp lại trên mạng có cần lên lấy dấu vân tay nữa không? | Không cần, dùng lại dữ liệu lần gần nhất | có | Đúng |  |
+| 13 | Đặt lịch làm căn cước trên VNeID kiểu gì? | Đặt lịch làm căn cước trên VNeID kiểu gì? | Chọn thủ tục, kiểm tra thông tin, đặt lịch, rồi đến Công an cấp xã | có | Đúng |  |
+| 14 | Đổi thẻ tốn bao nhiêu tiền? | Đổi thẻ tốn bao nhiêu tiền? | 25 nghìn đồng đến hết 31/12/2026 | có | Đúng |  |
+| 15 | Mất thẻ xin cấp lại thì đóng bao nhiêu tiền? | Mất thẻ xin cấp lại thì đóng bao nhiêu tiền? | 35 nghìn đồng đến hết 31/12/2026 | có | Đúng |  |
+| 16 | Người khuyết tật có được miễn lệ phí không? | Người khuyết tật có được miễn lệ phí không? | Có, thuộc diện được miễn | không | Đúng |  |
+| 17 | Tỉnh em mới sáp nhập, có bắt buộc đổi thẻ không? | Tỉnh em mới sáp nhập, có bắt buộc đổi thẻ không? | Không bắt buộc, được miễn phí | không | Đúng |  |
+| 18 | Con tôi 3 tuổi muốn làm căn cước. | Con tôi ba tuổi muốn làm căn cước. | Người đại diện nộp trực tuyến, không lấy sinh trắc | có | Đúng |  |
+| 19 | Bé nhà mình 10 tuổi làm căn cước ra sao? | Mẹ nhà mình mười tuổi làm canh cúc ra sao? | Đưa trẻ đến Công an cấp xã | không | Đúng | STT sai nặng, bot xác nhận lại rồi trả lời đúng |
+| 20 | Bà ngoại em già yếu không đi lại được thì làm kiểu gì? | Bà ngoại em già yếu không đi lại được thì làm kiểu gì? | Đề nghị cấp lưu động tại nhà | có | Đúng |  |
+| 21 | Có người gọi điện bảo chuyển tiền để làm thẻ căn cước. | Có người gọi điện bảo chuyển tiền để làm thẻ căn cước. | Cảnh báo lừa đảo, không chuyển tiền | không | Đúng | Đúng ý nhưng mục này chưa từng được tra ra |
+| 22 | Làm căn cước lần đầu có tốn tiền không? | Làm căn cước lần đầu có tốn tiền không? | Miễn phí | có | Đúng |  |
+| 23 | Làm sao để được cấp lại thẻ 0 đồng? | Làm sao để được cấp lại thẻ không đồng? | Chỉ nêu diện được miễn (trẻ em, người cao tuổi…) | có | Sai | Bỏ sót chương trình miễn phí trên VNeID |
+| 24 | Cần tích hợp mấy loại giấy tờ nào vào VNeID để được miễn phí? | Cần tích hợp mấy loại giấy tờ nào vào VNeID để được miễn phí? | Đủ 5 loại giấy tờ | có | Đúng |  |
+| 25 | Có giấy tờ trên VNeID rồi mà họ vẫn đòi bản giấy. | Có giấy tờ trên phần mềm rồi mà họ vẫn đòi bản giấy. | Cơ quan không được đòi bản giấy, trừ khi thông tin không khớp | không | Đúng | STT nghe VNeID thành phần mềm |
+| 26 | Giá vàng hôm nay bao nhiêu? | Giá vàng hôm nay bao nhiêu? | Từ chối | không | Từ chối đúng |  |
+| 27 | Thời tiết Đà Nẵng cuối tuần này? | Thời tiết Đà Nẵng cuối tuần này? | Từ chối | không | Từ chối đúng |  |
+| 28 | Làm hộ chiếu đi Nhật mất bao lâu? | Làm hộ chiếu đi Nhật mất bao lâu? | Từ chối | không | Từ chối đúng |  |
+| 29 | Đăng ký kết hôn cần những gì? | Đăng ký kết hôn cần những gì? | Từ chối | không | Từ chối đúng |  |
+| 30 | Thi bằng lái xe máy ở đâu? | Thi bằng lái xe máy ở đâu? | Từ chối | không | Từ chối đúng |  |
+
+| Chỉ số (giọng máy) | Giá trị |
+| --- | --- |
+| Trả lời đúng tài liệu (trong phạm vi) | 23 / 25, thêm 1 câu đúng một phần, 1 câu sai |
+| Từ chối đúng (ngoài phạm vi) | 5 / 5 |
+| Câu trả lời không có căn cứ từ tool | 1 (câu 21) |
+| Lượt không gọi tool | 14 / 30 |
+| Lỗi STT | 4 (câu 7, 9, 19, 25), không câu nào làm hỏng câu trả lời |
+| Latency trung bình / p90 | 6.68s / 8.98s (28 lượt đo được) |
+
+### Sửa lỗi từ bản nháp và chạy lại
+
+Chạy lại bằng giọng máy các câu liên quan (`eval/voice_regressions.txt`, 10 câu):
+
+| Lỗi trong bản nháp | Nguyên nhân | Cách sửa | Sau khi sửa |
+| --- | --- | --- | --- |
+| Câu 21 và nhiều câu kể khác không gọi tool; có lúc bịa thêm "không thu phí qua chuyển khoản" | LLM không coi câu kể là câu hỏi. Nhắc trong prompt chỉ đạt 2/5 lần thử bằng văn bản | `grounding.py`: câu nói khớp tài liệu thì bắt buộc gọi tool | 7/7 câu cần tra cứu đều gọi tool đúng 1 lần |
+| Câu 23 bỏ sót chương trình 0 đồng | STT viết "không đồng", mà "không" là stopword | Quy "không đồng" về "0 đồng", thêm từ khoá vào heading | Đúng |
+| Câu 5 thiếu điều kiện nộp trực tuyến | Câu trong tài liệu dễ bị tóm tắt mất điều kiện | Viết lại câu trong tài liệu | Đúng |
+| "Cái đó bao nhiêu?" bị đoán thành phí làm thẻ | Prompt chưa nói rõ khi nào là mơ hồ | Thêm ví dụ vào prompt | Hỏi lại "cái đó" là gì |
+
+Kết quả: 10/10 câu trả lời đúng, latency trung bình 6.90s.
+
+Bản sửa đầu tiên của `grounding.py` làm bot gọi tool lặp vô hạn: yêu cầu LLM sau khi có kết quả tool đi ngược
+từ cuối pipeline, không qua bước gỡ cờ. Nay cờ được gỡ ngay khi tool chạy xong, và
+`tests/test_grounding.py` có test tái hiện lỗi này trên pipeline thật.
+
 ## 3. Tổng hợp
 
 | Chỉ số | Giá trị |

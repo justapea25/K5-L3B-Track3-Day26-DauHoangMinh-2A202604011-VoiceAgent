@@ -15,7 +15,8 @@ và diện miễn, làm trên VNeID, trẻ em, sáp nhập địa giới, cảnh
 flowchart LR
     U(["Người dùng"]) -->|WebRTC| VAD["Silero VAD + smart-turn"]
     VAD --> STT["OpenAI STT"]
-    STT --> LLM["OpenAI LLM"]
+    STT --> GATE["RequireSearch<br/>khớp tài liệu thì bắt buộc tra cứu"]
+    GATE --> LLM["OpenAI LLM"]
     LLM <-->|search_knowledge| KB[("knowledge/faq.md<br/>25 mục")]
     LLM --> TTS["OpenAI Realtime TTS"]
     TTS -->|WebRTC| U
@@ -47,6 +48,10 @@ Chọn `KB_MIN_SCORE` bằng `KB_MIN_SCORE=<x> voice-agent eval` (offline, 30 c�
 
 - **Bắt buộc tra cứu:** system prompt (`src/voice_agent/prompts.py`) yêu cầu gọi `search_knowledge` trước
   mọi câu trả lời kiến thức và chỉ dùng thông tin tool trả về. Chào hỏi, cảm ơn thì không cần.
+- **Ép tra cứu bằng code:** với câu kể như "căn cước của em bị gãy đôi rồi", `gpt-4.1-mini` hay bỏ qua tool
+  và tự trả lời, có lúc trái tài liệu. `src/voice_agent/grounding.py` thử tìm bằng chính câu nói; có kết quả
+  thì đặt `tool_choice=required` cho lượt đó, và `tools.py` gỡ cờ khi tool chạy xong. Câu không khớp gì (cảm
+  ơn, câu mơ hồ) vẫn để LLM tự quyết. Giới hạn: Pipecat không chuyển `tool_choice` cho Anthropic.
 - **`found=false`:** bot nói câu từ chối cố định rồi gợi ý chủ đề khác. Tool trả `results` rỗng nên
   không có dữ liệu để suy diễn.
 - **`found=true` nhưng lạc đề:** retrieval so khớp từ khoá nên "đăng ký kết hôn cần những gì" vẫn khớp
@@ -104,6 +109,8 @@ gửi cho STT, và các đoạn chỉ có một hai tiếng ("Con tôi", "ờ") 
 Giả thuyết ban đầu đúng với #2 ở câu 2 nhưng sai ở câu 3 (LLM viết lại câu hỏi nên vẫn tìm đúng), và sai với
 #3: `gpt-4.1` không chậm hơn.
 
+Các số trên đo trước khi thêm bước ép tra cứu ở mục 3. Sau khi thêm, 10 câu kiểm tra lại có trung bình 6.90s.
+
 **Kết luận:** chốt #5 (`VAD_STOP_SECS=1.0`, `gpt-4.1-mini`, `KB_TOP_K=3`). Đánh đổi khoảng 0.4s so với #4 để
 không hỏng câu hỏi khi người dùng ngập ngừng, điều hay gặp khi hỏi thủ tục. Latency gần 6 giây vẫn chậm
 so với hội thoại tự nhiên. Phần lớn nằm ở LLM (1.6s, gọi hai lần vì có tool) và STT (1.1s, không
@@ -113,13 +120,13 @@ streaming). Hướng giảm tiếp theo là STT streaming như Deepgram, chưa t
 
 | Tình huống | Hành vi mong muốn | Đã kiểm tra? |
 | --- | --- | --- |
-| Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | Retrieval offline: 4/5 câu trả `found=false`. Bằng giọng máy: TODO |
-| STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | TODO |
-| Người dùng ngắt lời | Bot dừng nói, nghe câu mới; transcript ghi `interrupted=true` | TODO |
+| Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | Retrieval offline: 4/5 câu trả `found=false`. Bằng giọng máy: 5/5 câu bị từ chối đúng |
+| STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | Giọng máy: "Cái đó bao nhiêu?" ban đầu bị đoán bừa, sau khi sửa prompt thì bot hỏi lại |
+| Người dùng ngắt lời | Bot dừng nói, nghe câu mới; transcript ghi `interrupted=true` | Giọng máy: chen ngang sau 2 giây, bot dừng và trả lời đúng câu mới |
 | Provider lỗi 401 | Lỗi được báo về client, phiên không sập nhưng bot im lặng | Đã thử ngày 12/12/2026 với key giả: STT và TTS báo 401, TTS tự kết nối lại, client nhận được thông báo lỗi |
 | Provider lỗi 429 (hết hạn mức) | Lỗi được báo về client, phiên không sập nhưng bot im lặng | Gặp thật ngày 12/12/2026: cả STT, LLM và TTS báo 429. `voice-agent check --online` vẫn báo key hợp lệ, vì liệt kê model không tính vào hạn mức |
 | Provider timeout | Như trên | Chưa tái hiện |
-| Người dùng im lặng lâu | Bot chờ, không tự nói | TODO |
+| Người dùng im lặng lâu | Bot chờ, không tự nói | Giọng máy: im lặng 30 giây, bot không tự nói |
 
 ## 6. Reproducibility
 
