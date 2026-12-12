@@ -17,6 +17,6 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| Claude Code (Claude Opus 5.5) | Tìm nguồn và soạn `knowledge/faq.md`; viết `eval/questions.json`; code và test bài nâng cao C (`latency.py`, lệnh `voice-agent latency`) |
+| Claude Code (Claude Opus 5.5) | Tìm nguồn và soạn `knowledge/faq.md`; viết `eval/questions.json`; code và test bài nâng cao C (`latency.py`, lệnh `voice-agent latency`); sửa system prompt và tìm kiếm; bước ép tra cứu (`grounding.py`); viết và chạy `scripts/synthetic_voice.py` để đo tuning bằng giọng máy; chấm câu trả lời của bot từ transcript (cả giọng máy và giọng người); soạn `ARCHITECTURE.md` và `docs/EVALUATION.md`. Phần giọng người và video demo do người nộp tự nói và tự quay |
 
 Không dùng AI thì ghi "Không sử dụng".

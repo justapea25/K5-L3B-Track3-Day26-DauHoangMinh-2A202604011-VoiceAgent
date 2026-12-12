@@ -34,7 +34,7 @@ Nhờ vậy một câu trả lời sai truy được về STT, retrieval hay LLM
 | --- | --- | --- | --- |
 | STT | OpenAI `gpt-4o-transcribe` | `AGENT_LANGUAGE=vi` | Chỉ cần một API key cho cả pipeline; có khai báo tiếng Việt |
 | LLM | OpenAI `gpt-4.1-mini` | `LLM_TEMPERATURE=0.3`, `LLM_MAX_TOKENS=300` | `gpt-4.1` nhanh hơn 0.4–0.7s trong lần đo nhỏ này nhưng tự thêm chi tiết ngoài tài liệu (mục 4, #3 và #6) |
-| TTS | OpenAI `gpt-realtime-2.1-mini` | `marin`, `TTS_SPEED=1.0` | TODO (nhận xét sau khi nghe) |
+| TTS | OpenAI `gpt-realtime-2.1-mini` | `marin`, `TTS_SPEED=1.0` | Dùng chung API key với STT và LLM. Nghe thử: giọng nghe được, nhưng tông giọng đôi lúc chập chờn, không đều giữa các câu |
 | VAD / turn-taking | Silero + smart-turn | `VAD_STOP_SECS=1.0`, `VAD_CONFIDENCE=0.7` | Cấu hình duy nhất nghe đúng câu nói ngập ngừng (mục 4, #5) |
 | Knowledge base | 25 mục; nguồn ghi ở đầu `knowledge/faq.md` | `KB_TOP_K=3`, `KB_MIN_SCORE=0.2` | Top 1 làm mất mục đúng khi nó đứng thứ hai (#2). Ngưỡng 0.2 và 0.25 cùng đạt 27/30, các ngưỡng khác thấp hơn (bảng dưới) |
 
@@ -132,7 +132,9 @@ streaming). Hướng giảm tiếp theo là STT streaming như Deepgram, chưa t
 ## 6. Reproducibility
 
 - Python 3.12 · `pipecat-ai` 1.18.0 · macOS · server chạy local.
-- Mạng và thiết bị âm thanh khi đo latency: TODO
+- Phiên giọng người (mục 2 của `docs/EVALUATION.md`): MacBook Pro M1, wifi trường, loa ngoài, phòng yên tĩnh.
+- Phiên giọng máy (mục 4): cùng máy, âm thanh đưa thẳng vào WebRTC, không qua loa và mic. Không ghi lại mạng
+  của từng phiên, nên chênh lệch latency nhỏ giữa các cấu hình không đáng tin.
 - Chạy: `cp .env.example .env`, điền `OPENAI_API_KEY`, rồi `voice-agent run`.
 - Kiểm tra offline: `ruff check . && pytest -q && voice-agent eval`.
 
