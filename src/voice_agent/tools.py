@@ -69,6 +69,10 @@ def make_knowledge_handler(
             result["found"],
             result["results"][0]["score"] if result["results"] else None,
         )
+        # Đã tra cứu xong thì gỡ "required" (xem grounding.py). Phải gỡ ở đây: yêu cầu LLM tiếp theo
+        # đi ngược từ assistant aggregator vào thẳng LLM, không qua RequireSearch, nên nếu không
+        # gỡ thì LLM bị ép gọi tool mãi và không bao giờ trả lời.
+        params.context.set_tool_choice("auto")
         if on_result:
             on_result(result)
         await params.result_callback(result)

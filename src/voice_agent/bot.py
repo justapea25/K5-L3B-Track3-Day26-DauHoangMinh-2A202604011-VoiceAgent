@@ -30,6 +30,7 @@ from pipecat.turns.user_mute.always_user_mute_strategy import AlwaysUserMuteStra
 from pipecat.workers.runner import WorkerRunner
 
 from .config import AgentConfig, load_config
+from .grounding import RequireSearch
 from .knowledge import KnowledgeBase
 from .latency import build_latency_observer, tuning_params
 from .prompts import build_system_prompt
@@ -74,6 +75,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
             transport.input(),
             stt,
             user_aggregator,
+            RequireSearch(kb, cfg),
             llm,
             tts,
             transport.output(),

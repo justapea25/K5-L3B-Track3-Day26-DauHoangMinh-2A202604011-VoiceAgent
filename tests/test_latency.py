@@ -12,12 +12,12 @@ from pipecat.frames.frames import (
     VADUserStoppedSpeakingFrame,
 )
 from pipecat.observers.base_observer import FramePushed
+from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
 
 from voice_agent.cli import main
 from voice_agent.config import load_config
 from voice_agent.latency import build_latency_observer, percentile, summarize, tuning_params
-from voice_agent.prompts import build_system_prompt
 from voice_agent.tools import make_knowledge_handler
 from voice_agent.transcript import TranscriptLogger, read_transcript
 
@@ -103,6 +103,7 @@ async def test_search_result_reaches_callback(base_env):
     seen, returned = [], []
 
     class Params:
+        context = LLMContext()
         arguments = {"query": "giá vàng"}
 
         @staticmethod
@@ -113,7 +114,3 @@ async def test_search_result_reaches_callback(base_env):
         Params()
     )
     assert seen == returned and seen[0]["found"] is False
-
-
-def test_prompt_refuses_when_hits_are_unrelated(base_env):
-    assert "không trả lời đúng câu hỏi" in build_system_prompt(load_config(base_env))

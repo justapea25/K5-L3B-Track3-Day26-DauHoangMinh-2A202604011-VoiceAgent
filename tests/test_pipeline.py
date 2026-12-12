@@ -7,6 +7,7 @@ Fail ở đây thường do (1) đổi provider mà chưa cập nhật services.
 from __future__ import annotations
 
 import pytest
+from pipecat.processors.aggregators.llm_context import LLMContext
 
 from voice_agent.config import load_config
 from voice_agent.prompts import build_system_prompt
@@ -76,6 +77,7 @@ async def test_tool_handler_returns_result(base_env):
     captured = {}
 
     class Params:
+        context = LLMContext()
         arguments = {"query": "câu hỏi"}
 
         @staticmethod
@@ -91,3 +93,15 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
     assert "markdown" in prompt
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "không trả lời đúng câu hỏi",  # found=true nhưng lạc đề
+        "đã tra cứu chuyện tương tự trước đó",  # mini từng bỏ qua tool từ lượt thứ hai
+        "không đoán",  # câu mơ hồ phải hỏi lại
+    ],
+)
+def test_system_prompt_keeps_rules_learned_from_voice_runs(base_env, rule):
+    assert rule in build_system_prompt(load_config(base_env))
