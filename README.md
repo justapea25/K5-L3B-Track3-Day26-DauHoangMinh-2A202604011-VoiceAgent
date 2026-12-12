@@ -12,6 +12,10 @@ Track 3A / 3B · Voice model & agent
 Tài liệu: [Checkpoints](CHECKPOINTS.md) · [Hướng dẫn nộp](SUBMISSION.md) ·
 [Tiêu chí chấm](RUBRIC.md) · [Quy định](RULES.md) · [Thông tin nhóm](TEAM.md)
 
+> **Bài làm:** agent "Trợ lý Căn cước", hỏi đáp thủ tục cấp, đổi, cấp lại thẻ căn cước. Xem
+> [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/EVALUATION.md`](docs/EVALUATION.md) và
+> [`report/README.md`](report/README.md). Bài nâng cao C: `voice-agent latency logs/transcript-*.jsonl`.
+
 ## Mục tiêu
 
 Xây dựng một **voice agent hỏi đáp bằng tiếng Việt** chạy thời gian thực trên trình duyệt:
